@@ -8,6 +8,7 @@ dependencies = [
     "datasets>=4.5.0",
     "datatrove>=0.10.0",
     "indic-nlp-library>=0.92",
+    "indic-shift>=1.0,<2",
     "mediapipe>=0.10.32",
     "mistral-common>=1.9.0",
     "protobuf>=7.36.2",
