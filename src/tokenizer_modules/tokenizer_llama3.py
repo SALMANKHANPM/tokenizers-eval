@@ -92,11 +92,14 @@ class Llama3Tokenizer:
             "<|image|>",
         ]
         reserved_tokens = [
-            f"<|reserved_special_token_{2 + i}|>" for i in range(self.num_reserved_special_tokens - len(special_tokens))
+            f"<|reserved_special_token_{2 + i}|>"
+            for i in range(self.num_reserved_special_tokens - len(special_tokens))
         ]
         special_tokens = special_tokens + reserved_tokens
 
-        self.special_tokens = {token: num_base_tokens + i for i, token in enumerate(special_tokens)}
+        self.special_tokens = {
+            token: num_base_tokens + i for i, token in enumerate(special_tokens)
+        }
         self.model = tiktoken.Encoding(
             name=model_path.name,
             pat_str=self.pat_str,
@@ -117,8 +120,10 @@ class Llama3Tokenizer:
             self.special_tokens["<|eom_id|>"],
             self.special_tokens["<|eot_id|>"],
         ]
-        
-        self.save_path = vocabulary_path / f"{model_path.stem.replace('_tokenizer', '')}_vocab.json"
+
+        self.save_path = (
+            vocabulary_path / f"{model_path.stem.replace('_tokenizer', '')}_vocab.json"
+        )
 
     def __repr__(self) -> str:
         return f"{self.__class__.__name__}(vocab_size={self.n_words}, backend={type(self.model).__name__})"
@@ -155,10 +160,16 @@ class Llama3Tokenizer:
             t.append(self.eos_id)
         return t
 
-    def encode_batch(self, texts: List[str], add_special_tokens: bool = False) -> List[List[int]]:
-        return [self.encode(text, add_special_tokens=add_special_tokens) for text in texts]
+    def encode_batch(
+        self, texts: List[str], add_special_tokens: bool = False
+    ) -> List[List[int]]:
+        return [
+            self.encode(text, add_special_tokens=add_special_tokens) for text in texts
+        ]
 
-    def decode_batch(self, batch: List[Sequence[int]], skip_special_tokens: bool = True) -> List[str]:
+    def decode_batch(
+        self, batch: List[Sequence[int]], skip_special_tokens: bool = True
+    ) -> List[str]:
         return [self.decode(t, skip_special_tokens=skip_special_tokens) for t in batch]
 
     def decode(self, t: Sequence[int], skip_special_tokens: bool = True) -> str:
@@ -166,7 +177,9 @@ class Llama3Tokenizer:
         return self.model.decode(cast(List[int], t))
 
     @staticmethod
-    def _split_whitespaces_or_nonwhitespaces(s: str, max_consecutive_slice_len: int) -> Iterator[str]:
+    def _split_whitespaces_or_nonwhitespaces(
+        s: str, max_consecutive_slice_len: int
+    ) -> Iterator[str]:
         """
         Splits the string `s` so that each substring contains no more than `max_consecutive_slice_len`
         consecutive whitespaces or consecutive non-whitespaces.
@@ -188,20 +201,30 @@ class Llama3Tokenizer:
                     slice_start = i
                     current_slice_len = 1
         yield s[slice_start:]
-        
+
     def get_vocabulary(self) -> dict[int, str]:
-        return {i: self.decode([i], skip_special_tokens=False) for i in range(self.n_words)}
-    
+        return {
+            i: self.decode([i], skip_special_tokens=False) for i in range(self.n_words)
+        }
+
     def save_vocabulary(self):
         os.makedirs(self.save_path.parent, exist_ok=True)
         with open(self.save_path, "w") as f:
             json.dump(self.get_vocabulary(), f, indent=2, ensure_ascii=False)
         print(f"Vocabulary saved to {self.save_path}")
-        
+
+
 if __name__ == "__main__":
     # Usage
-    tokenizer = Llama3Tokenizer.get_instance(model_path=Path(__file__).parent.parent / "tokenizer-models" / "llama3" / "llama3_tokenizer.model")
-    tokens = tokenizer.encode("ఎలా టైపు చెయ్యాలో వివరంగా తెలుసుకోండి Hello, how are you?", bos=False, eos=False)
+    tokenizer = Llama3Tokenizer.get_instance(
+        model_path=Path(__file__).parent.parent
+        / "tokenizer-models"
+        / "llama3"
+        / "llama3_tokenizer.model"
+    )
+    tokens = tokenizer.encode(
+        "ఎలా టైపు చెయ్యాలో వివరంగా తెలుసుకోండి Hello, how are you?", bos=False, eos=False
+    )
     for token in tokens:
         print(tokenizer.decode([token]).strip(" "), token)
     tokenizer.save_vocabulary()

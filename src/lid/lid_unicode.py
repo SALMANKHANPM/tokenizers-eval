@@ -10,7 +10,7 @@ from typing import Dict, List, Any
 class UnicodeLanguageIdentifier:
     """
     Unicode-based token language identifier class.
-    
+
     Policy:
     - Indic tokens (including dependent Mn marks) are classified directly
       into their language ISO buckets.
@@ -18,10 +18,10 @@ class UnicodeLanguageIdentifier:
     - `invalid` is reserved only for true corruption (�, empty, control).
     - Emoji detection is Unicode-robust (not library-fragile).
     """
-    
+
     def __init__(self):
         self.token_classes = defaultdict(list)
-    
+
     def is_combining_mark(self, ch: str) -> bool:
         """Check if character is a combining mark."""
         return unicodedata.category(ch) == "Mn"
@@ -40,9 +40,14 @@ class UnicodeLanguageIdentifier:
     def unicode_token_identifier(self, token: str) -> str:
         """Identify language of a single token."""
         # ---------------- normalize ----------------
-        if token.startswith("<<") and token.endswith(">>") and token.startswith("[") and token.endswith("]"):
+        if (
+            token.startswith("<<")
+            and token.endswith(">>")
+            and token.startswith("[")
+            and token.endswith("]")
+        ):
             return "SPECIAL"
-        
+
         token = token.removeprefix("\t")
         token = token.removesuffix("▁")
         token = token.removesuffix("Ġ")
@@ -130,9 +135,10 @@ class UnicodeLanguageIdentifier:
     def filter_tokens(self, vocab: Dict[str, Any]) -> Dict[str, List[str]]:
         """Filter vocabulary tokens by language."""
         self.token_classes = defaultdict(list)
-        
+
         for token in tqdm(vocab.values()):
             from string import punctuation
+
             tokencp = token.strip(punctuation)
             if tokencp != "":
                 label = self.unicode_token_identifier(tokencp)
@@ -142,14 +148,16 @@ class UnicodeLanguageIdentifier:
 
         return dict(self.token_classes)
 
-    def save_filtered_vocabulary(self, vocab: Dict[str, Any], output_path: Path) -> None:
+    def save_filtered_vocabulary(
+        self, vocab: Dict[str, Any], output_path: Path
+    ) -> None:
         """Filter and save vocabulary by language."""
         filtered = self.filter_tokens(vocab)
-        
+
         os.makedirs(output_path.parent, exist_ok=True)
         with open(output_path, "w") as f:
             json.dump(filtered, f, indent=2, ensure_ascii=False)
-        
+
         print(f"Total tokens: {len(vocab)}")
         print(f"Telugu tokens: {len(filtered.get('TELUGU', []))}")
         print(f"Filtered vocabulary saved to: {output_path}")
@@ -159,9 +167,9 @@ if __name__ == "__main__":
     """Main function to process vocabulary file."""
     vocab_path = Path("src/vocabulary/o200k_base_vocab.json")
     output_path = Path("src/vocabclasses/o200k_base_vocab_filtered.json")
-    
+
     with open(vocab_path) as f:
         data = json.load(f)
-    
+
     identifier = UnicodeLanguageIdentifier()
     identifier.save_filtered_vocabulary(data, output_path)

@@ -51,6 +51,7 @@ SPECIAL_TOKENS_SET = set(t for i, t in SPECIAL_TOKENS)
 
 _INSTANCE = None
 
+
 class QWenTokenizer(PreTrainedTokenizer):
     """QWen tokenizer."""
 
@@ -74,22 +75,23 @@ class QWenTokenizer(PreTrainedTokenizer):
         self.errors = errors
         self.return_bytes = return_bytes
         self.mergeable_ranks = self._load_tiktoken_bpe(model_path)  # type: Dict[bytes, int]
-        self.special_tokens = {
-            token: index
-            for index, token in SPECIAL_TOKENS
-        }
+        self.special_tokens = {token: index for index, token in SPECIAL_TOKENS}
         self.save_path = vocabulary_path / "qwen_vocab.json"
 
         # try load extra vocab from file
         if extra_model_path is not None:
-            used_ids = set(self.mergeable_ranks.values()) | set(self.special_tokens.values())
+            used_ids = set(self.mergeable_ranks.values()) | set(
+                self.special_tokens.values()
+            )
             extra_mergeable_ranks = self._load_tiktoken_bpe(extra_model_path)
             for token, index in extra_mergeable_ranks.items():
                 if token in self.mergeable_ranks:
                     logger.info(f"extra token {token} exists, skipping")
                     continue
                 if index in used_ids:
-                    logger.info(f'the index {index} for extra token {token} exists, skipping')
+                    logger.info(
+                        f"the index {index} for extra token {token} exists, skipping"
+                    )
                     continue
                 self.mergeable_ranks[token] = index
             # the index may be sparse after this, but don't worry tiktoken.Encoding will handle this
@@ -102,13 +104,11 @@ class QWenTokenizer(PreTrainedTokenizer):
             mergeable_ranks=self.mergeable_ranks,
             special_tokens=self.special_tokens,
         )
-        assert (
-            len(self.mergeable_ranks) + len(self.special_tokens) == enc.n_vocab
-        ), f"{len(self.mergeable_ranks) + len(self.special_tokens)} != {enc.n_vocab} in encoding"
+        assert len(self.mergeable_ranks) + len(self.special_tokens) == enc.n_vocab, (
+            f"{len(self.mergeable_ranks) + len(self.special_tokens)} != {enc.n_vocab} in encoding"
+        )
 
-        self.decoder = {
-            v: k for k, v in self.mergeable_ranks.items()
-        }  # type: dict[int, bytes|str]
+        self.decoder = {v: k for k, v in self.mergeable_ranks.items()}  # type: dict[int, bytes|str]
         self.decoder.update({v: k for k, v in self.special_tokens.items()})
 
         self.tokenizer = enc  # type: tiktoken.Encoding
@@ -116,7 +116,7 @@ class QWenTokenizer(PreTrainedTokenizer):
         self.eod_id = self.tokenizer.eot_token
         self.im_start_id = self.special_tokens[IMSTART]
         self.im_end_id = self.special_tokens[IMEND]
-        
+
     def _load_tiktoken_bpe(self, tiktoken_bpe_file: str) -> Dict[bytes, int]:
         with open(tiktoken_bpe_file, "rb") as f:
             contents = f.read()
@@ -124,7 +124,6 @@ class QWenTokenizer(PreTrainedTokenizer):
             base64.b64decode(token): int(rank)
             for token, rank in (line.split() for line in contents.splitlines() if line)
         }
-
 
     def __repr__(self) -> str:
         return f"{self.__class__.__name__}(vocab_size={self.vocab_size}, backend={type(self.tokenizer).__name__})"
@@ -181,7 +180,9 @@ class QWenTokenizer(PreTrainedTokenizer):
                 raise ValueError("Adding unknown special tokens is not supported")
         return 0
 
-    def save_vocabulary_model(self, save_directory: str = vocabulary_path, **kwargs) -> Tuple[str]:
+    def save_vocabulary_model(
+        self, save_directory: str = vocabulary_path, **kwargs
+    ) -> Tuple[str]:
         """
         Save only the vocabulary of the tokenizer (vocabulary).
 
@@ -226,8 +227,6 @@ class QWenTokenizer(PreTrainedTokenizer):
         self.return_bytes = return_bytes
         tokens = []
         text = unicodedata.normalize("NFC", text)
-        
-
 
         # this implementation takes a detour: text -> token id -> token surface forms
         for t in self.tokenizer.encode(
@@ -239,11 +238,20 @@ class QWenTokenizer(PreTrainedTokenizer):
         tokens_ids = self.convert_tokens_to_ids(tokens)
         return tokens_ids
 
-    def encode_batch(self, texts: List[str], add_special_tokens: bool = False) -> List[List[int]]:
-        return [self.encode(text, add_special_tokens=add_special_tokens) for text in texts]
+    def encode_batch(
+        self, texts: List[str], add_special_tokens: bool = False
+    ) -> List[List[int]]:
+        return [
+            self.encode(text, add_special_tokens=add_special_tokens) for text in texts
+        ]
 
-    def decode_batch(self, batch: List[List[int]], skip_special_tokens: bool = True) -> List[str]:
-        return [self.decode(token_ids, skip_special_tokens=skip_special_tokens) for token_ids in batch]
+    def decode_batch(
+        self, batch: List[List[int]], skip_special_tokens: bool = True
+    ) -> List[str]:
+        return [
+            self.decode(token_ids, skip_special_tokens=skip_special_tokens)
+            for token_ids in batch
+        ]
 
     def convert_tokens_to_string(self, tokens: List[Union[bytes, str]]) -> str:
         """
@@ -304,25 +312,33 @@ class QWenTokenizer(PreTrainedTokenizer):
         if skip_special_tokens:
             token_ids = [i for i in token_ids if i < self.eod_id]
         return self.tokenizer.decode(token_ids, errors=errors or self.errors)
-    
+
     def get_vocabulary(self) -> dict[int, str]:
-        return {i: self.decode([i], skip_special_tokens=False) for i in range(self.tokenizer.n_vocab)}
-    
-    
-    
+        return {
+            i: self.decode([i], skip_special_tokens=False)
+            for i in range(self.tokenizer.n_vocab)
+        }
+
     def save_vocabulary(self):
         os.makedirs(self.save_path.parent, exist_ok=True)
         with open(self.save_path, "w") as f:
             json.dump(self.get_vocabulary(), f, indent=2, ensure_ascii=False)
         print(f"Vocabulary saved to {self.save_path}")
-    
+
 
 if __name__ == "__main__":
     # Usage
-    tokenizer = QWenTokenizer.get_instance(model_path=Path(__file__).parent.parent / "tokenizer-models" / "qwen" / "qwen_tokenizer.model")
-    tokens = tokenizer.encode("ఎలా టైపు చెయ్యాలో వివరంగా తెలుసుకోండి, Hello, how are you?", return_bytes=False)
+    tokenizer = QWenTokenizer.get_instance(
+        model_path=Path(__file__).parent.parent
+        / "tokenizer-models"
+        / "qwen"
+        / "qwen_tokenizer.model"
+    )
+    tokens = tokenizer.encode(
+        "ఎలా టైపు చెయ్యాలో వివరంగా తెలుసుకోండి, Hello, how are you?", return_bytes=False
+    )
     print(tokens)
     for token in tokens:
         print(tokenizer.decode([token]), token)
-        
+
     tokenizer.save_vocabulary()

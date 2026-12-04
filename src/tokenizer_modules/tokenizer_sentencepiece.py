@@ -18,8 +18,10 @@ from src.data.utils import vocabulary_path
 
 logger = getLogger()
 
+
 class SentencePieceTokenizer:
     """tokenizing and encoding/decoding text using SentencePiece."""
+
     _instances: dict = {}
 
     @classmethod
@@ -28,7 +30,7 @@ class SentencePieceTokenizer:
         if key not in cls._instances:
             cls._instances[key] = cls(model_path=model_path)
         return cls._instances[key]
-    
+
     def __init__(self, model_path: Path):
         """
         Initializes the Tokenizer with a SentencePiece model.
@@ -52,7 +54,9 @@ class SentencePieceTokenizer:
             f"#words: {self.n_words} - BOS ID: {self.bos_id} - EOS ID: {self.eos_id}"
         )
         assert self.sp_model.vocab_size() == self.sp_model.get_piece_size()
-        self.save_path = vocabulary_path / f"{model_path.stem.replace('_tokenizer', '')}_vocab.json"
+        self.save_path = (
+            vocabulary_path / f"{model_path.stem.replace('_tokenizer', '')}_vocab.json"
+        )
 
     def __repr__(self) -> str:
         return f"{self.__class__.__name__}(vocab_size={self.n_words}, backend={type(self.sp_model).__name__})"
@@ -64,28 +68,43 @@ class SentencePieceTokenizer:
             t = [self.bos_id] + t + [self.eos_id]
         return t
 
-    def encode_batch(self, texts: List[str], add_special_tokens: bool = False) -> List[List[int]]:
-        return [self.encode(text, add_special_tokens=add_special_tokens) for text in texts]
+    def encode_batch(
+        self, texts: List[str], add_special_tokens: bool = False
+    ) -> List[List[int]]:
+        return [
+            self.encode(text, add_special_tokens=add_special_tokens) for text in texts
+        ]
 
-    def decode_batch(self, batch: List[List[int]], skip_special_tokens: bool = True) -> List[str]:
+    def decode_batch(
+        self, batch: List[List[int]], skip_special_tokens: bool = True
+    ) -> List[str]:
         return [self.decode(t, skip_special_tokens=skip_special_tokens) for t in batch]
 
     def decode(self, t: List[int], skip_special_tokens: bool = True) -> str:
         return self.sp_model.decode(t)
 
     def get_vocabulary(self) -> dict[int, str]:
-        return {i: self.decode([i], skip_special_tokens=False) for i in range(self.n_words)}
+        return {
+            i: self.decode([i], skip_special_tokens=False) for i in range(self.n_words)
+        }
 
     def save_vocabulary(self):
         os.makedirs(self.save_path.parent, exist_ok=True)
         with open(self.save_path, "w") as f:
             json.dump(self.get_vocabulary(), f, indent=2, ensure_ascii=False)
         print(f"Vocabulary saved to {self.save_path}")
+
+
 if __name__ == "__main__":
     # Usage
-    tokenizer = SentencePieceTokenizer.get_instance(model_path=Path(__file__).parent.parent / "tokenizer-models" / "sarvam1" / "sarvam1_tokenizer.model")
+    tokenizer = SentencePieceTokenizer.get_instance(
+        model_path=Path(__file__).parent.parent
+        / "tokenizer-models"
+        / "sarvam1"
+        / "sarvam1_tokenizer.model"
+    )
     tokens = tokenizer.encode("ఎలా టైపు చెయ్యాలో వివరంగా తెలుసుకోండి")
     for token in tokens:
         print(tokenizer.decode([token]).strip(" "), token)
-        
+
     tokenizer.save_vocabulary()

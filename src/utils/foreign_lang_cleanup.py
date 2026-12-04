@@ -4,23 +4,26 @@ from string import punctuation
 from tqdm import tqdm
 
 from datasets import load_dataset, Dataset
+
 dataset_id = "salmankhanpm/tokenizer-eval-set-raw"
-lang_code = [  
-    ("tel_Telu", "te"),  # Telugu [1](#5-0)   
-    ("ben_Beng", "bn"),  # Bengali [2](#5-1)   
-    ("guj_Gujr", "gu"),  # Gujarati [3](#5-2)   
-    ("hin_Deva", "hi"),  # Hindi [4](#5-3)   
-    ("kan_Knda", "kn"),  # Kannada [5](#5-4)   
-    ("mal_Mlym", "ml"),  # Malayalam [6](#5-5)   
-    ("mar_Deva", "mr"),  # Marathi [7](#5-6)   
-    ("pan_Guru", "pa"),  # Punjabi (Panjabi) [8](#5-7)   
-    ("tam_Taml", "ta"),  # Tamil [9](#5-8)   
-    ("ory_Orya", "or"),  # Odia [10](#5-9)   
+lang_code = [
+    ("tel_Telu", "te"),  # Telugu [1](#5-0)
+    ("ben_Beng", "bn"),  # Bengali [2](#5-1)
+    ("guj_Gujr", "gu"),  # Gujarati [3](#5-2)
+    ("hin_Deva", "hi"),  # Hindi [4](#5-3)
+    ("kan_Knda", "kn"),  # Kannada [5](#5-4)
+    ("mal_Mlym", "ml"),  # Malayalam [6](#5-5)
+    ("mar_Deva", "mr"),  # Marathi [7](#5-6)
+    ("pan_Guru", "pa"),  # Punjabi (Panjabi) [8](#5-7)
+    ("tam_Taml", "ta"),  # Tamil [9](#5-8)
+    ("ory_Orya", "or"),  # Odia [10](#5-9)
 ]
 
-def load_data(subset : str = ""):
+
+def load_data(subset: str = ""):
     dataset = load_dataset(dataset_id, subset, split="train")
     return dataset
+
 
 def clean_data(detector):
     for tokenizer_lang_code, tgt_lang_code in lang_code:
@@ -53,7 +56,10 @@ def clean_data(detector):
                 clean_samples.append({"text": text})
 
         clean_dataset = Dataset.from_list(clean_samples)
-        clean_dataset.push_to_hub(dataset_id.rstrip("-raw"), config_name=f"{tgt_lang_code}", split="train")
+        clean_dataset.push_to_hub(
+            dataset_id.rstrip("-raw"), config_name=f"{tgt_lang_code}", split="train"
+        )
+
 
 def main():
     detector = MediaPipeLanguageDetector.get_instance()

@@ -24,6 +24,7 @@ class OLMoTokenizer:
         on the right. "left" means truncate the tokens on the left. If ``truncate_to`` is null,
         this setting has no effect.
     """
+
     @classmethod
     def get_instance(cls, path: Path):
         global _INSTANCE
@@ -124,7 +125,6 @@ class OLMoTokenizer:
         eos_token_id = kwargs.pop("eos_token_id", base_tokenizer.get_vocab_size() - 1)
         return cls(base_tokenizer, filename, eos_token_id, **kwargs)
 
-
     def add_special_tokens(self, input_ids: List[int]) -> List[int]:
         """
         Add special tokens in-place (if not already present) to the given token IDs.
@@ -142,7 +142,7 @@ class OLMoTokenizer:
         if truncate_to is None or len(input_ids) <= truncate_to:
             return input_ids
         elif direction == "left":
-            return input_ids[len(input_ids) - truncate_to:]
+            return input_ids[len(input_ids) - truncate_to :]
         else:
             return input_ids[: -(len(input_ids) - truncate_to)]
 
@@ -152,7 +152,9 @@ class OLMoTokenizer:
         """
         return self.encode_batch([input], add_special_tokens=add_special_tokens)[0]
 
-    def encode_batch(self, inputs: List[str], add_special_tokens: bool = False) -> List[List[int]]:
+    def encode_batch(
+        self, inputs: List[str], add_special_tokens: bool = False
+    ) -> List[List[int]]:
         """
         Encode a batch of strings into token IDs.
         """
@@ -164,28 +166,40 @@ class OLMoTokenizer:
 
         all_input_ids = []
         for encoding in batch_encoding:
-            input_ids = self._truncate(encoding.ids, truncate_to, self.truncate_direction)
+            input_ids = self._truncate(
+                encoding.ids, truncate_to, self.truncate_direction
+            )
             if add_special_tokens:
                 input_ids = self.add_special_tokens(input_ids)
             all_input_ids.append(input_ids)
 
         return all_input_ids
 
-    def decode_batch(self, batch: List[List[int]], skip_special_tokens: bool = True) -> List[str]:
-        return [self.decode(token_ids, skip_special_tokens=skip_special_tokens) for token_ids in batch]
+    def decode_batch(
+        self, batch: List[List[int]], skip_special_tokens: bool = True
+    ) -> List[str]:
+        return [
+            self.decode(token_ids, skip_special_tokens=skip_special_tokens)
+            for token_ids in batch
+        ]
 
     def decode(self, token_ids: List[int], skip_special_tokens: bool = True) -> str:
         """
         Decode a list of token IDs to a string.
         """
-        return self.base_tokenizer.decode(token_ids, skip_special_tokens=skip_special_tokens)
+        return self.base_tokenizer.decode(
+            token_ids, skip_special_tokens=skip_special_tokens
+        )
 
     def tokenizer_name(self) -> str:
         """Return the tokenizer name based on the path stem."""
         return self.path.stem
 
     def get_vocabulary(self) -> dict[int, str]:
-        return {i: self.decode([i], skip_special_tokens=False) for i in range(self.vocab_size)}
+        return {
+            i: self.decode([i], skip_special_tokens=False)
+            for i in range(self.vocab_size)
+        }
 
     def save_vocabulary(self):
         """Save the tokenizer vocabulary to a JSON file."""
@@ -196,7 +210,12 @@ class OLMoTokenizer:
 
 
 if __name__ == "__main__":
-    tokenizer = OLMoTokenizer.get_instance(path=Path(__file__).parent.parent / "tokenizer-models" / "olmo" / "olmo_tokenizer.json")
+    tokenizer = OLMoTokenizer.get_instance(
+        path=Path(__file__).parent.parent
+        / "tokenizer-models"
+        / "olmo"
+        / "olmo_tokenizer.json"
+    )
     tokens = tokenizer.encode("ఎలా టైపు చెయ్యాలో వివరంగా తెలుసుకోండి, Hello, how are you?")
     for token in tokens:
         print(tokenizer.decode([token]).strip(" "), token)

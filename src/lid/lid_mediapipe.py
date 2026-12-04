@@ -8,8 +8,8 @@ from ..data.utils import lid_model_path
 
 _INSTANCE = None
 
-class LanguageDetector:
 
+class LanguageDetector:
     @classmethod
     def get_instance(cls, model_path: Path = lid_model_path):
         global _INSTANCE
@@ -32,14 +32,19 @@ class LanguageDetector:
 
     def detect(self, input_text: str) -> List[Dict[str, float]]:
         if self._closed:
-            raise RuntimeError("LanguageDetector is closed. Call get_instance() to create a new detector.")
+            raise RuntimeError(
+                "LanguageDetector is closed. Call get_instance() to create a new detector."
+            )
 
         detection_result = self.detector.detect(input_text)
 
         detections = detection_result.detections[0].language_code
         probabilities = detection_result.detections[0].probability
 
-        return detections, probabilities  # returns top 1 language and its probability : ('en', 0.9994996786117554)
+        return (
+            detections,
+            probabilities,
+        )  # returns top 1 language and its probability : ('en', 0.9994996786117554)
 
     def close(self) -> None:
         if self._closed:
@@ -54,6 +59,7 @@ class LanguageDetector:
         finally:
             self.detector = None
             self._closed = True
+
 
 if __name__ == "__main__":
     print("Loading language detector...")

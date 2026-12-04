@@ -11,6 +11,7 @@ import logging
 
 log = logging.getLogger(__name__)
 
+
 def load_bpe_file(model_path: Path) -> dict[bytes, int]:
     """
     Load BPE file directly and return mergeable ranks.

@@ -108,9 +108,9 @@
         {
             "model": "tiny-aya-fire",
             "words_count": 43194,
-            "tokens_count": 216686,
-            "fertility": 5.016576376348567,
-            "pcw": 0.7819141547437144
+            "tokens_count": 119269,
+            "fertility": 2.7612399870352364,
+            "pcw": 0.6718294207528823
         },
         {
             "model": "TWO-sutra-mlt256",
@@ -125,6 +125,13 @@
             "tokens_count": 115925,
             "fertility": 2.6838218271056165,
             "pcw": 0.7355651247858499
+        },
+        {
+            "model": "Patram 1.5 7B",
+            "words_count": 43194,
+            "tokens_count": 431862,
+            "fertility": 9.998194193638005,
+            "pcw": 0.7610547761263139
         },
         {
             "model": "Krutrim-2",
@@ -188,6 +195,69 @@
             "tokens_count": 211447,
             "fertility": 4.895286382367922,
             "pcw": 0.7602907811270084
+        },
+        {
+            "model": "Qwen 4",
+            "words_count": 43194,
+            "tokens_count": 159387,
+            "fertility": 3.6900263925545214,
+            "pcw": 0.7553595406769459
+        },
+        {
+            "model": "Inkling Mini",
+            "words_count": 43194,
+            "tokens_count": 100151,
+            "fertility": 2.318632217437607,
+            "pcw": 0.5613511135805899
+        },
+        {
+            "model": "Chariot AI - Indic Shift 262K",
+            "words_count": 43194,
+            "tokens_count": 108291,
+            "fertility": 2.507084317266287,
+            "pcw": 0.7543177293142566
+        },
+        {
+            "model": "Amazon Ergo",
+            "words_count": 43194,
+            "tokens_count": 121597,
+            "fertility": 2.815136361531694,
+            "pcw": 0.7209103116173543
+        },
+        {
+            "model": "NVIDIA NEMO 3.5 VL",
+            "words_count": 43194,
+            "tokens_count": 126654,
+            "fertility": 2.932212807334352,
+            "pcw": 0.7224151502523498
+        },
+        {
+            "model": "Liquid LFM 3",
+            "words_count": 43194,
+            "tokens_count": 171301,
+            "fertility": 3.9658517386674075,
+            "pcw": 0.7598740565819326
+        },
+        {
+            "model": "Soket Labs EKA 1",
+            "words_count": 43194,
+            "tokens_count": 87884,
+            "fertility": 2.034634439968514,
+            "pcw": 0.6311293235171551
+        },
+        {
+            "model": "Gnani Evon 3.3",
+            "words_count": 43194,
+            "tokens_count": 102999,
+            "fertility": 2.38456730101403,
+            "pcw": 0.6681715053016622
+        },
+        {
+            "model": "Dhir 5B",
+            "words_count": 43194,
+            "tokens_count": 111302,
+            "fertility": 2.576793073112006,
+            "pcw": 0.6900726952817521
         }
     ],
     "ben_Beng": [
@@ -299,9 +369,9 @@
         {
             "model": "tiny-aya-fire",
             "words_count": 22847,
-            "tokens_count": 112691,
-            "fertility": 4.93242001138005,
-            "pcw": 0.795071563006084
+            "tokens_count": 60132,
+            "fertility": 2.6319429246728236,
+            "pcw": 0.7277104214995405
         },
         {
             "model": "TWO-sutra-mlt256",
@@ -316,6 +386,13 @@
             "tokens_count": 63412,
             "fertility": 2.775506631067536,
             "pcw": 0.7388278548605944
+        },
+        {
+            "model": "Patram 1.5 7B",
+            "words_count": 22847,
+            "tokens_count": 168713,
+            "fertility": 7.38447060883267,
+            "pcw": 0.8906202127193942
         },
         {
             "model": "Krutrim-2",
@@ -379,6 +456,69 @@
             "tokens_count": 56506,
             "fertility": 2.473234998030376,
             "pcw": 0.7104652689631024
+        },
+        {
+            "model": "Qwen 4",
+            "words_count": 22847,
+            "tokens_count": 80070,
+            "fertility": 3.5046176740928785,
+            "pcw": 0.8018558235216877
+        },
+        {
+            "model": "Inkling Mini",
+            "words_count": 22847,
+            "tokens_count": 48824,
+            "fertility": 2.1369982929925153,
+            "pcw": 0.565413402197225
+        },
+        {
+            "model": "Chariot AI - Indic Shift 262K",
+            "words_count": 22847,
+            "tokens_count": 48959,
+            "fertility": 2.142907165054493,
+            "pcw": 0.6517267037247779
+        },
+        {
+            "model": "Amazon Ergo",
+            "words_count": 22847,
+            "tokens_count": 58251,
+            "fertility": 2.5496126406092703,
+            "pcw": 0.7326125968398477
+        },
+        {
+            "model": "NVIDIA NEMO 3.5 VL",
+            "words_count": 22847,
+            "tokens_count": 71573,
+            "fertility": 3.1327088895697464,
+            "pcw": 0.7962095679957981
+        },
+        {
+            "model": "Liquid LFM 3",
+            "words_count": 22847,
+            "tokens_count": 88495,
+            "fertility": 3.873375060182956,
+            "pcw": 0.8124042543878847
+        },
+        {
+            "model": "Soket Labs EKA 1",
+            "words_count": 22847,
+            "tokens_count": 41090,
+            "fertility": 1.7984855779752265,
+            "pcw": 0.47249091784479363
+        },
+        {
+            "model": "Gnani Evon 3.3",
+            "words_count": 22847,
+            "tokens_count": 57358,
+            "fertility": 2.510526546154856,
+            "pcw": 0.7150610583446404
+        },
+        {
+            "model": "Dhir 5B",
+            "words_count": 22847,
+            "tokens_count": 59944,
+            "fertility": 2.623714273208736,
+            "pcw": 0.730161509169694
         }
     ],
     "guj_Gujr": [
@@ -490,9 +630,9 @@
         {
             "model": "tiny-aya-fire",
             "words_count": 12674,
-            "tokens_count": 58527,
-            "fertility": 4.617879122613224,
-            "pcw": 0.7902004102887802
+            "tokens_count": 36178,
+            "fertility": 2.8545052864131293,
+            "pcw": 0.7766293198674452
         },
         {
             "model": "TWO-sutra-mlt256",
@@ -507,6 +647,13 @@
             "tokens_count": 33875,
             "fertility": 2.672794697806533,
             "pcw": 0.7578507180053653
+        },
+        {
+            "model": "Patram 1.5 7B",
+            "words_count": 12674,
+            "tokens_count": 113156,
+            "fertility": 8.928199463468518,
+            "pcw": 0.8456682973015622
         },
         {
             "model": "Krutrim-2",
@@ -570,6 +717,69 @@
             "tokens_count": 76111,
             "fertility": 6.005286413129241,
             "pcw": 0.8454315922360739
+        },
+        {
+            "model": "Qwen 4",
+            "words_count": 12674,
+            "tokens_count": 49150,
+            "fertility": 3.878017989584977,
+            "pcw": 0.8014833517437273
+        },
+        {
+            "model": "Inkling Mini",
+            "words_count": 12674,
+            "tokens_count": 39207,
+            "fertility": 3.0934985008679186,
+            "pcw": 0.7313397506706644
+        },
+        {
+            "model": "Chariot AI - Indic Shift 262K",
+            "words_count": 12674,
+            "tokens_count": 31863,
+            "fertility": 2.5140445005523118,
+            "pcw": 0.8253116616695597
+        },
+        {
+            "model": "Amazon Ergo",
+            "words_count": 12674,
+            "tokens_count": 36149,
+            "fertility": 2.8522171374467415,
+            "pcw": 0.7813634211772132
+        },
+        {
+            "model": "NVIDIA NEMO 3.5 VL",
+            "words_count": 12674,
+            "tokens_count": 47117,
+            "fertility": 3.717610856872337,
+            "pcw": 0.8185261164588922
+        },
+        {
+            "model": "Liquid LFM 3",
+            "words_count": 12674,
+            "tokens_count": 43945,
+            "fertility": 3.4673347009626005,
+            "pcw": 0.8084267003313871
+        },
+        {
+            "model": "Soket Labs EKA 1",
+            "words_count": 12674,
+            "tokens_count": 23755,
+            "fertility": 1.874309610225659,
+            "pcw": 0.5477355215401609
+        },
+        {
+            "model": "Gnani Evon 3.3",
+            "words_count": 12674,
+            "tokens_count": 31026,
+            "fertility": 2.448003787281048,
+            "pcw": 0.6822629004260691
+        },
+        {
+            "model": "Dhir 5B",
+            "words_count": 12674,
+            "tokens_count": 31705,
+            "fertility": 2.5015780337699227,
+            "pcw": 0.7235284835095471
         }
     ],
     "hin_Deva": [
@@ -681,9 +891,9 @@
         {
             "model": "tiny-aya-fire",
             "words_count": 3217,
-            "tokens_count": 12297,
-            "fertility": 3.8225054398507927,
-            "pcw": 0.8284115635685422
+            "tokens_count": 6721,
+            "fertility": 2.089213552999689,
+            "pcw": 0.5464718682001866
         },
         {
             "model": "TWO-sutra-mlt256",
@@ -698,6 +908,13 @@
             "tokens_count": 6276,
             "fertility": 1.9508859185576624,
             "pcw": 0.5085483369599005
+        },
+        {
+            "model": "Patram 1.5 7B",
+            "words_count": 3217,
+            "tokens_count": 16157,
+            "fertility": 5.022381100404103,
+            "pcw": 0.9319241529375194
         },
         {
             "model": "Krutrim-2",
@@ -761,6 +978,69 @@
             "tokens_count": 6051,
             "fertility": 1.8809449797948399,
             "pcw": 0.46565122785203605
+        },
+        {
+            "model": "Qwen 4",
+            "words_count": 3217,
+            "tokens_count": 8666,
+            "fertility": 2.6938141125271993,
+            "pcw": 0.7050046627292509
+        },
+        {
+            "model": "Inkling Mini",
+            "words_count": 3217,
+            "tokens_count": 5341,
+            "fertility": 1.6602424619210445,
+            "pcw": 0.33291886851103514
+        },
+        {
+            "model": "Chariot AI - Indic Shift 262K",
+            "words_count": 3217,
+            "tokens_count": 4220,
+            "fertility": 1.3117811625738265,
+            "pcw": 0.17127758781473423
+        },
+        {
+            "model": "Amazon Ergo",
+            "words_count": 3217,
+            "tokens_count": 6925,
+            "fertility": 2.152626670811315,
+            "pcw": 0.5800435188063413
+        },
+        {
+            "model": "NVIDIA NEMO 3.5 VL",
+            "words_count": 3217,
+            "tokens_count": 8106,
+            "fertility": 2.519738887161952,
+            "pcw": 0.6611750077712154
+        },
+        {
+            "model": "Liquid LFM 3",
+            "words_count": 3217,
+            "tokens_count": 9400,
+            "fertility": 2.9219769972023624,
+            "pcw": 0.8380478706869754
+        },
+        {
+            "model": "Soket Labs EKA 1",
+            "words_count": 3217,
+            "tokens_count": 5147,
+            "fertility": 1.5999378302766554,
+            "pcw": 0.3338514143612061
+        },
+        {
+            "model": "Gnani Evon 3.3",
+            "words_count": 3217,
+            "tokens_count": 7158,
+            "fertility": 2.2250543985079267,
+            "pcw": 0.5940317065589058
+        },
+        {
+            "model": "Dhir 5B",
+            "words_count": 3217,
+            "tokens_count": 6944,
+            "fertility": 2.1585327945290644,
+            "pcw": 0.587503885607709
         }
     ],
     "kan_Knda": [
@@ -872,9 +1152,9 @@
         {
             "model": "tiny-aya-fire",
             "words_count": 31841,
-            "tokens_count": 446389,
-            "fertility": 14.019314720015075,
-            "pcw": 0.8413994535347508
+            "tokens_count": 445909,
+            "fertility": 14.004239816588674,
+            "pcw": 0.8397349329480858
         },
         {
             "model": "TWO-sutra-mlt256",
@@ -889,6 +1169,13 @@
             "tokens_count": 98297,
             "fertility": 3.0871203793850697,
             "pcw": 0.796897082378066
+        },
+        {
+            "model": "Patram 1.5 7B",
+            "words_count": 31841,
+            "tokens_count": 398936,
+            "fertility": 12.529003486071417,
+            "pcw": 0.8397349329480858
         },
         {
             "model": "Krutrim-2",
@@ -952,6 +1239,69 @@
             "tokens_count": 228404,
             "fertility": 7.1732671712571845,
             "pcw": 0.8377877579221759
+        },
+        {
+            "model": "Qwen 4",
+            "words_count": 31841,
+            "tokens_count": 149027,
+            "fertility": 4.680349235262711,
+            "pcw": 0.8261047077667159
+        },
+        {
+            "model": "Inkling Mini",
+            "words_count": 31841,
+            "tokens_count": 128131,
+            "fertility": 4.024088439433435,
+            "pcw": 0.804937030872146
+        },
+        {
+            "model": "Chariot AI - Indic Shift 262K",
+            "words_count": 31841,
+            "tokens_count": 92567,
+            "fertility": 2.9071637197324205,
+            "pcw": 0.8279890706950158
+        },
+        {
+            "model": "Amazon Ergo",
+            "words_count": 31841,
+            "tokens_count": 108361,
+            "fertility": 3.403190854558588,
+            "pcw": 0.8110612103891209
+        },
+        {
+            "model": "NVIDIA NEMO 3.5 VL",
+            "words_count": 31841,
+            "tokens_count": 118828,
+            "fertility": 3.731917967400521,
+            "pcw": 0.8294965610376559
+        },
+        {
+            "model": "Liquid LFM 3",
+            "words_count": 31841,
+            "tokens_count": 155121,
+            "fertility": 4.8717376966803805,
+            "pcw": 0.8370654187996608
+        },
+        {
+            "model": "Soket Labs EKA 1",
+            "words_count": 31841,
+            "tokens_count": 76366,
+            "fertility": 2.398354323042618,
+            "pcw": 0.7350271662322163
+        },
+        {
+            "model": "Gnani Evon 3.3",
+            "words_count": 31841,
+            "tokens_count": 90925,
+            "fertility": 2.8555949875946105,
+            "pcw": 0.785653716905876
+        },
+        {
+            "model": "Dhir 5B",
+            "words_count": 31841,
+            "tokens_count": 94595,
+            "fertility": 2.97085518670896,
+            "pcw": 0.796771458182846
         }
     ],
     "mal_Mlym": [
@@ -1063,9 +1413,9 @@
         {
             "model": "tiny-aya-fire",
             "words_count": 6186,
-            "tokens_count": 96750,
-            "fertility": 15.64015518913676,
-            "pcw": 0.8352731975428387
+            "tokens_count": 90595,
+            "fertility": 14.645166505011316,
+            "pcw": 0.8297769156159069
         },
         {
             "model": "TWO-sutra-mlt256",
@@ -1080,6 +1430,13 @@
             "tokens_count": 21960,
             "fertility": 3.5499515033947624,
             "pcw": 0.7964759133527319
+        },
+        {
+            "model": "Patram 1.5 7B",
+            "words_count": 6186,
+            "tokens_count": 83638,
+            "fertility": 13.520530229550598,
+            "pcw": 0.8297769156159069
         },
         {
             "model": "Krutrim-2",
@@ -1143,6 +1500,69 @@
             "tokens_count": 20388,
             "fertility": 3.2958292919495635,
             "pcw": 0.7698027804720337
+        },
+        {
+            "model": "Qwen 4",
+            "words_count": 6186,
+            "tokens_count": 31839,
+            "fertility": 5.146944713870029,
+            "pcw": 0.8283220174587779
+        },
+        {
+            "model": "Inkling Mini",
+            "words_count": 6186,
+            "tokens_count": 28380,
+            "fertility": 4.587778855480116,
+            "pcw": 0.8089233753637245
+        },
+        {
+            "model": "Chariot AI - Indic Shift 262K",
+            "words_count": 6186,
+            "tokens_count": 20434,
+            "fertility": 3.3032654380860005,
+            "pcw": 0.8291302942127384
+        },
+        {
+            "model": "Amazon Ergo",
+            "words_count": 6186,
+            "tokens_count": 23663,
+            "fertility": 3.825250565793728,
+            "pcw": 0.8128031037827352
+        },
+        {
+            "model": "NVIDIA NEMO 3.5 VL",
+            "words_count": 6186,
+            "tokens_count": 29055,
+            "fertility": 4.696896217264792,
+            "pcw": 0.8318784351762043
+        },
+        {
+            "model": "Liquid LFM 3",
+            "words_count": 6186,
+            "tokens_count": 35136,
+            "fertility": 5.67992240543162,
+            "pcw": 0.8267054639508568
+        },
+        {
+            "model": "Soket Labs EKA 1",
+            "words_count": 6186,
+            "tokens_count": 18339,
+            "fertility": 2.9645974781765276,
+            "pcw": 0.8184610410604591
+        },
+        {
+            "model": "Gnani Evon 3.3",
+            "words_count": 6186,
+            "tokens_count": 20046,
+            "fertility": 3.2405431619786613,
+            "pcw": 0.7712576786291626
+        },
+        {
+            "model": "Dhir 5B",
+            "words_count": 6186,
+            "tokens_count": 21054,
+            "fertility": 3.4034917555771096,
+            "pcw": 0.7816036210798577
         }
     ],
     "mar_Deva": [
@@ -1254,9 +1674,9 @@
         {
             "model": "tiny-aya-fire",
             "words_count": 18538,
-            "tokens_count": 80747,
-            "fertility": 4.355755744956306,
-            "pcw": 0.7190096018988025
+            "tokens_count": 44117,
+            "fertility": 2.3798144352141546,
+            "pcw": 0.6327543424317618
         },
         {
             "model": "TWO-sutra-mlt256",
@@ -1271,6 +1691,13 @@
             "tokens_count": 42877,
             "fertility": 2.312924803107131,
             "pcw": 0.625957492717661
+        },
+        {
+            "model": "Patram 1.5 7B",
+            "words_count": 18538,
+            "tokens_count": 102830,
+            "fertility": 5.546984572230014,
+            "pcw": 0.7524544179523142
         },
         {
             "model": "Krutrim-2",
@@ -1334,6 +1761,69 @@
             "tokens_count": 46671,
             "fertility": 2.517585500053943,
             "pcw": 0.6404682274247492
+        },
+        {
+            "model": "Qwen 4",
+            "words_count": 18538,
+            "tokens_count": 56565,
+            "fertility": 3.051300032365951,
+            "pcw": 0.6895026432193333
+        },
+        {
+            "model": "Inkling Mini",
+            "words_count": 18538,
+            "tokens_count": 38887,
+            "fertility": 2.0976912288272738,
+            "pcw": 0.5333908728018125
+        },
+        {
+            "model": "Chariot AI - Indic Shift 262K",
+            "words_count": 18538,
+            "tokens_count": 26972,
+            "fertility": 1.4549573848311577,
+            "pcw": 0.27931815729852194
+        },
+        {
+            "model": "Amazon Ergo",
+            "words_count": 18538,
+            "tokens_count": 44306,
+            "fertility": 2.3900097097853057,
+            "pcw": 0.6482360556694358
+        },
+        {
+            "model": "NVIDIA NEMO 3.5 VL",
+            "words_count": 18538,
+            "tokens_count": 53802,
+            "fertility": 2.902254827921027,
+            "pcw": 0.6882619484302513
+        },
+        {
+            "model": "Liquid LFM 3",
+            "words_count": 18538,
+            "tokens_count": 61758,
+            "fertility": 3.331427338439961,
+            "pcw": 0.7235947782932355
+        },
+        {
+            "model": "Soket Labs EKA 1",
+            "words_count": 18538,
+            "tokens_count": 35509,
+            "fertility": 1.915470924587334,
+            "pcw": 0.6020066889632107
+        },
+        {
+            "model": "Gnani Evon 3.3",
+            "words_count": 18538,
+            "tokens_count": 44718,
+            "fertility": 2.4122343294853814,
+            "pcw": 0.6541698133563492
+        },
+        {
+            "model": "Dhir 5B",
+            "words_count": 18538,
+            "tokens_count": 44024,
+            "fertility": 2.374797712806128,
+            "pcw": 0.6401445679145539
         }
     ],
     "pan_Guru": [
@@ -1445,9 +1935,9 @@
         {
             "model": "tiny-aya-fire",
             "words_count": 23441,
-            "tokens_count": 85613,
-            "fertility": 3.652275926794932,
-            "pcw": 0.8701847190819504
+            "tokens_count": 63002,
+            "fertility": 2.687683972526769,
+            "pcw": 0.766178917281686
         },
         {
             "model": "TWO-sutra-mlt256",
@@ -1462,6 +1952,13 @@
             "tokens_count": 55357,
             "fertility": 2.3615460091293032,
             "pcw": 0.7109764941768696
+        },
+        {
+            "model": "Patram 1.5 7B",
+            "words_count": 23441,
+            "tokens_count": 175646,
+            "fertility": 7.493110362185914,
+            "pcw": 0.9232967876797065
         },
         {
             "model": "Krutrim-2",
@@ -1525,6 +2022,69 @@
             "tokens_count": 145372,
             "fertility": 6.201612559191161,
             "pcw": 0.8872061772108698
+        },
+        {
+            "model": "Qwen 4",
+            "words_count": 23441,
+            "tokens_count": 89915,
+            "fertility": 3.835800520455612,
+            "pcw": 0.8812337357621262
+        },
+        {
+            "model": "Inkling Mini",
+            "words_count": 23441,
+            "tokens_count": 64355,
+            "fertility": 2.7454033530992703,
+            "pcw": 0.6877692931188942
+        },
+        {
+            "model": "Chariot AI - Indic Shift 262K",
+            "words_count": 23441,
+            "tokens_count": 46307,
+            "fertility": 1.9754703297640885,
+            "pcw": 0.5986519346444265
+        },
+        {
+            "model": "Amazon Ergo",
+            "words_count": 23441,
+            "tokens_count": 62217,
+            "fertility": 2.6541956401177424,
+            "pcw": 0.7515890960283265
+        },
+        {
+            "model": "NVIDIA NEMO 3.5 VL",
+            "words_count": 23441,
+            "tokens_count": 76508,
+            "fertility": 3.263853931146282,
+            "pcw": 0.8221065654195641
+        },
+        {
+            "model": "Liquid LFM 3",
+            "words_count": 23441,
+            "tokens_count": 82290,
+            "fertility": 3.510515762979395,
+            "pcw": 0.8794420033275031
+        },
+        {
+            "model": "Soket Labs EKA 1",
+            "words_count": 23441,
+            "tokens_count": 41125,
+            "fertility": 1.7544046755684484,
+            "pcw": 0.4339831918433514
+        },
+        {
+            "model": "Gnani Evon 3.3",
+            "words_count": 23441,
+            "tokens_count": 76508,
+            "fertility": 3.263853931146282,
+            "pcw": 0.8221065654195641
+        },
+        {
+            "model": "Dhir 5B",
+            "words_count": 23441,
+            "tokens_count": 54769,
+            "fertility": 2.33646175504458,
+            "pcw": 0.6931018301267011
         }
     ],
     "tam_Taml": [
@@ -1636,9 +2196,9 @@
         {
             "model": "tiny-aya-fire",
             "words_count": 10046,
-            "tokens_count": 70846,
-            "fertility": 7.052160063706948,
-            "pcw": 0.8374477403941868
+            "tokens_count": 32419,
+            "fertility": 3.2270555444953217,
+            "pcw": 0.8027075452916583
         },
         {
             "model": "TWO-sutra-mlt256",
@@ -1653,6 +2213,13 @@
             "tokens_count": 33760,
             "fertility": 3.3605415090583315,
             "pcw": 0.8081823611387617
+        },
+        {
+            "model": "Patram 1.5 7B",
+            "words_count": 10046,
+            "tokens_count": 109685,
+            "fertility": 10.918275930718695,
+            "pcw": 0.8375472825004977
         },
         {
             "model": "Krutrim-2",
@@ -1716,6 +2283,69 @@
             "tokens_count": 53843,
             "fertility": 5.359645630101533,
             "pcw": 0.83675094565001
+        },
+        {
+            "model": "Qwen 4",
+            "words_count": 10046,
+            "tokens_count": 42374,
+            "fertility": 4.2179972128210235,
+            "pcw": 0.8363527772247661
+        },
+        {
+            "model": "Inkling Mini",
+            "words_count": 10046,
+            "tokens_count": 29149,
+            "fertility": 2.901552856858451,
+            "pcw": 0.7359147919569978
+        },
+        {
+            "model": "Chariot AI - Indic Shift 262K",
+            "words_count": 10046,
+            "tokens_count": 29370,
+            "fertility": 2.923551662353175,
+            "pcw": 0.8252040613179374
+        },
+        {
+            "model": "Amazon Ergo",
+            "words_count": 10046,
+            "tokens_count": 32464,
+            "fertility": 3.231534939279315,
+            "pcw": 0.8093768664144934
+        },
+        {
+            "model": "NVIDIA NEMO 3.5 VL",
+            "words_count": 10046,
+            "tokens_count": 39878,
+            "fertility": 3.9695401154688432,
+            "pcw": 0.839737208839339
+        },
+        {
+            "model": "Liquid LFM 3",
+            "words_count": 10046,
+            "tokens_count": 51483,
+            "fertility": 5.124726259207645,
+            "pcw": 0.8362532351184551
+        },
+        {
+            "model": "Soket Labs EKA 1",
+            "words_count": 10046,
+            "tokens_count": 22746,
+            "fertility": 2.264184750149313,
+            "pcw": 0.7268564602826996
+        },
+        {
+            "model": "Gnani Evon 3.3",
+            "words_count": 10046,
+            "tokens_count": 29973,
+            "fertility": 2.98357555245869,
+            "pcw": 0.7962373083814454
+        },
+        {
+            "model": "Dhir 5B",
+            "words_count": 10046,
+            "tokens_count": 31509,
+            "fertility": 3.136472227752339,
+            "pcw": 0.8006171610591281
         }
     ],
     "ory_Orya": [
@@ -1827,9 +2457,9 @@
         {
             "model": "tiny-aya-fire",
             "words_count": 24513,
-            "tokens_count": 229906,
-            "fertility": 9.378941785991106,
-            "pcw": 0.8283359849875577
+            "tokens_count": 221223,
+            "fertility": 9.02472157630645,
+            "pcw": 0.8280504222249419
         },
         {
             "model": "TWO-sutra-mlt256",
@@ -1844,6 +2474,13 @@
             "tokens_count": 67240,
             "fertility": 2.743034308326194,
             "pcw": 0.7504181454738302
+        },
+        {
+            "model": "Patram 1.5 7B",
+            "words_count": 24513,
+            "tokens_count": 354267,
+            "fertility": 14.452209031942235,
+            "pcw": 0.8858564843144454
         },
         {
             "model": "Krutrim-2",
@@ -1907,6 +2544,69 @@
             "tokens_count": 181079,
             "fertility": 7.387059927385469,
             "pcw": 0.8244196956716844
+        },
+        {
+            "model": "Qwen 4",
+            "words_count": 24513,
+            "tokens_count": 113908,
+            "fertility": 4.646840452005058,
+            "pcw": 0.8217680414473952
+        },
+        {
+            "model": "Inkling Mini",
+            "words_count": 24513,
+            "tokens_count": 85420,
+            "fertility": 3.4846815975196836,
+            "pcw": 0.7804430302288582
+        },
+        {
+            "model": "Chariot AI - Indic Shift 262K",
+            "words_count": 24513,
+            "tokens_count": 55171,
+            "fertility": 2.250683310896259,
+            "pcw": 0.6802105005507282
+        },
+        {
+            "model": "Amazon Ergo",
+            "words_count": 24513,
+            "tokens_count": 88989,
+            "fertility": 3.630277811773345,
+            "pcw": 0.7904785216007832
+        },
+        {
+            "model": "NVIDIA NEMO 3.5 VL",
+            "words_count": 24513,
+            "tokens_count": 356541,
+            "fertility": 14.544976135111982,
+            "pcw": 0.829437441357647
+        },
+        {
+            "model": "Liquid LFM 3",
+            "words_count": 24513,
+            "tokens_count": 109838,
+            "fertility": 4.480806102884184,
+            "pcw": 0.8267449924529842
+        },
+        {
+            "model": "Soket Labs EKA 1",
+            "words_count": 24513,
+            "tokens_count": 46850,
+            "fertility": 1.9112307755068738,
+            "pcw": 0.5189083343532004
+        },
+        {
+            "model": "Gnani Evon 3.3",
+            "words_count": 24513,
+            "tokens_count": 356535,
+            "fertility": 14.544731367029739,
+            "pcw": 0.829437441357647
+        },
+        {
+            "model": "Dhir 5B",
+            "words_count": 24513,
+            "tokens_count": 66414,
+            "fertility": 2.709337902337535,
+            "pcw": 0.7588218496308081
         }
     ]
 }

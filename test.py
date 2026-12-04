@@ -1,9 +1,10 @@
-from indicnlp import loader  
-loader.load()  
-from indicnlp.transliterate.unicode_transliterate import ItransTransliterator  
-  
+from indicnlp import loader
+
+loader.load()
+from indicnlp.transliterate.unicode_transliterate import ItransTransliterator
+
 from ai4bharat.transliteration import XlitEngine
-  
+
 # Initializing the en-indic multilingual model and dictionaries (if rerank option is True)
 e = XlitEngine("te", beam_width=4, rescore=True, src_script_type="latin")
 
@@ -16,8 +17,8 @@ aMdukE sataru Di.vi.Dini prati okkariki aMdubhaaTulO tEvaalani chakkagaa kaMpres
 iMkaa aalasyaM eMduku ?""")
 print(out)
 
-# uv pip install "tensorflow==2.15.1" "keras==2.15.0" "tensorflow-addons==0.23.0" 
-# requires python 3.10 for fairseq 
+# uv pip install "tensorflow==2.15.1" "keras==2.15.0" "tensorflow-addons==0.23.0"
+# requires python 3.10 for fairseq
 
 #    with open(local_path, "rb") as f:
 #       state = torch.load(f, map_location=torch.device("cpu"), weights_only=False)

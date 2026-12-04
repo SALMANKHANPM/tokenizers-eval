@@ -13,7 +13,7 @@ total = 0
 max = 0
 
 for sample in tqdm(dataset):
-    text = sample['input'] + sample['output']
+    text = sample["input"] + sample["output"]
     tokens = tokenizer.encode(text)
     total += len(tokens)
     if len(tokens) > max:
@@ -21,4 +21,3 @@ for sample in tqdm(dataset):
 
 print("Total tokens:", total)
 print("Max tokens:", max)
-
